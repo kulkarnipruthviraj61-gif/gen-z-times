@@ -7,35 +7,57 @@
 <style>
   * { box-sizing:border-box; }
   html { scroll-behavior:smooth; }
-  body { margin:0; font-family:Arial,sans-serif; background:#f2f2f2; color:#111; }
-  .topbar { background:#d71920; color:#fff; padding:8px 14px; display:flex; justify-content:space-between; gap:10px; font-size:14px; font-weight:bold; }
-  header { background:linear-gradient(135deg,#000,#222); color:#fff; text-align:center; padding:34px 16px 28px; }
-  header h1 { margin:0; font-size:clamp(38px,9vw,64px); letter-spacing:3px; }
-  header h1 span { color:#ffcc00; }
-  header p { color:#ffcc00; font-weight:bold; font-size:18px; margin:10px 0 0; }
-  .ticker { background:#ffcc00; overflow:hidden; white-space:nowrap; padding:10px 0; font-weight:bold; }
-  .ticker div { display:inline-block; padding-left:100%; animation:move 22s linear infinite; }
-  @keyframes move { to { transform:translateX(-100%); } }
-  nav { position:sticky; top:0; z-index:10; background:#d71920; padding:13px 8px; overflow-x:auto; white-space:nowrap; box-shadow:0 3px 10px rgba(0,0,0,.25); scrollbar-width:none; }
+  body { margin:0; font-family:Arial,sans-serif; background:#f4f4f4; color:#111; }
+  a { text-decoration:none; }
+  .topbar { background:#ffd400; padding:8px 16px; display:flex; justify-content:space-between; gap:10px; font-size:13px; font-weight:bold; }
+  header { background:#111; color:#fff; padding:18px 20px; display:flex; align-items:center; justify-content:space-between; gap:16px; }
+  .logo { font-size:clamp(28px,7vw,42px); font-weight:900; letter-spacing:1px; }
+  .logo span { color:#ffd400; }
+  .logo small { display:block; font-size:12px; letter-spacing:2px; color:#ccc; margin-top:2px; }
+  .subscribe { background:#ffd400; color:#111; padding:11px 18px; font-weight:bold; white-space:nowrap; }
+  nav { position:sticky; top:0; z-index:20; background:#1b1b1b; padding:14px 10px; overflow-x:auto; white-space:nowrap; scrollbar-width:none; box-shadow:0 4px 14px rgba(0,0,0,.3); }
   nav::-webkit-scrollbar { display:none; }
-  nav a { color:#fff; text-decoration:none; margin:0 12px; font-weight:bold; }
-  nav a:hover { color:#ffcc00; }
-  main { max-width:1050px; margin:auto; padding:20px 16px 34px; }
-  .search { width:100%; padding:15px 18px; border:2px solid #ddd; border-radius:30px; font-size:16px; margin-bottom:18px; outline:none; }
-  .search:focus { border-color:#d71920; }
-  .lead { background:linear-gradient(135deg,#fff,#fff7d6); padding:28px; border-radius:20px; border-top:6px solid #d71920; box-shadow:0 8px 24px rgba(0,0,0,.10); scroll-margin-top:70px; }
-  .tag { display:inline-block; background:#d71920; color:#fff; padding:6px 13px; border-radius:20px; font-size:13px; font-weight:bold; }
-  .lead h2 { font-size:clamp(30px,7vw,46px); line-height:1.25; margin:14px 0; }
-  .lead p, article p { line-height:1.7; color:#444; }
-  .section-title { margin:30px 0 14px; font-size:26px; border-left:6px solid #d71920; padding-left:12px; }
-  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(235px,1fr)); gap:16px; }
-  article { background:#fff; padding:20px; border-radius:18px; box-shadow:0 5px 18px rgba(0,0,0,.08); transition:.2s; scroll-margin-top:70px; }
+  nav a { color:#fff; margin:0 13px; font-weight:bold; font-size:15px; }
+  nav a:hover { color:#ffd400; }
+  main { max-width:1180px; margin:auto; padding:18px 14px 36px; }
+  .search { width:100%; padding:15px 18px; border:2px solid #ddd; background:#fff; font-size:16px; margin-bottom:18px; outline:none; }
+  .search:focus { border-color:#ffd400; }
+  .hero { min-height:470px; display:flex; align-items:flex-end; padding:30px; color:#fff; background:
+      linear-gradient(90deg,rgba(0,0,0,.92),rgba(0,0,0,.35)),
+      repeating-linear-gradient(135deg,#222 0 18px,#333 18px 36px);
+    scroll-margin-top:70px; }
+  .author { color:#ddd; font-size:14px; margin-bottom:14px; }
+  .hero h1 { max-width:760px; font-size:clamp(36px,8vw,68px); line-height:1.12; margin:0 0 18px; }
+  .cat { color:#ffd400; font-weight:900; letter-spacing:1px; text-transform:uppercase; }
+  .meta { color:#bbb; font-size:13px; margin-left:10px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(245px,1fr)); gap:18px; margin-top:22px; }
+  article { background:#fff; overflow:hidden; scroll-margin-top:70px; box-shadow:0 5px 18px rgba(0,0,0,.08); transition:.2s; }
   article:hover { transform:translateY(-4px); }
-  article .icon { font-size:34px; }
-  article h3 { margin:10px 0; font-size:22px; }
-  .read { color:#d71920; font-weight:bold; text-decoration:none; }
-  footer { background:#111; color:#ccc; text-align:center; padding:28px 16px; }
-  footer strong { color:#fff; letter-spacing:2px; }
+  .photo { height:175px; display:flex; align-items:center; justify-content:center; font-size:58px; background:linear-gradient(135deg,#222,#555); }
+  .yellow { background:#ffd400; }
+  .red { background:linear-gradient(135deg,#8f0000,#d71920); }
+  .green { background:linear-gradient(135deg,#14532d,#22c55e); }
+  .blue { background:linear-gradient(135deg,#172554,#2563eb); }
+  .purple { background:linear-gradient(135deg,#3b0764,#9333ea); }
+  .content { padding:18px; }
+  .content h3 { font-size:23px; line-height:1.3; margin:8px 0; }
+  .content p { color:#555; line-height:1.65; }
+  .read { color:#111; font-weight:bold; border-bottom:3px solid #ffd400; }
+  .editors { background:#151515; color:#fff; margin:34px -14px -36px; padding:30px 18px 42px; }
+  .editors-head { max-width:1180px; margin:auto; display:flex; justify-content:space-between; align-items:center; gap:14px; }
+  .editors h2 { margin:0; font-size:clamp(28px,6vw,42px); letter-spacing:1px; }
+  .editors-head a { color:#ffd400; font-weight:bold; white-space:nowrap; }
+  .editors .grid { max-width:1180px; margin-left:auto; margin-right:auto; }
+  .editors article { background:#222; color:#fff; }
+  .editors .content p { color:#bbb; }
+  .editors .read { color:#fff; }
+  footer { background:#000; color:#aaa; text-align:center; padding:30px 16px; }
+  footer strong { color:#ffd400; letter-spacing:2px; }
+  @media (max-width:600px) {
+    header { align-items:flex-start; }
+    .subscribe { padding:9px 12px; font-size:14px; }
+    .hero { min-height:420px; padding:22px; }
+  }
 </style>
 </head>
 <body id="home">
@@ -46,52 +68,61 @@
 </div>
 
 <header>
-  <h1>GEN-Z <span>TIMES</span></h1>
-  <p>ಕನ್ನಡ ಡಿಜಿಟಲ್ ನ್ಯೂಸ್ ಪ್ಲಾಟ್‌ಫಾರ್ಮ್</p>
+  <div class="logo">GEN-Z <span>TIMES</span><small>ಕನ್ನಡ ಡಿಜಿಟಲ್ ನ್ಯೂಸ್ ಪ್ಲಾಟ್‌ಫಾರ್ಮ್</small></div>
+  <a class="subscribe" href="#yuvadhvani">Subscribe</a>
 </header>
 
-<div class="ticker">
-  <div>⚡ ಪ್ರಮುಖ ಸುದ್ದಿ &nbsp;•&nbsp; ವಿಜಯಪುರ &nbsp;•&nbsp; ತಾಲೂಕಾ ವರದಿ &nbsp;•&nbsp; ಕರುನಾಡು &nbsp;•&nbsp; ರಾಷ್ಟ್ರೀಯ ಸುದ್ದಿ &nbsp;•&nbsp; ವಿಶ್ವ &nbsp;•&nbsp; ಕ್ರೀಡೆ &nbsp;•&nbsp; ಯುವಧ್ವನಿ</div>
-</div>
-
 <nav>
-  <a href="#pramukha">ಪ್ರಮುಖ ಸುದ್ದಿ</a>
   <a href="#home">ಮುಖಪುಟ</a>
   <a href="#vijayapura">ವಿಜಯಪುರ</a>
-  <a href="#taluka">ತಾಲೂಕಾ ವರದಿ</a>
   <a href="#karunadu">ಕರುನಾಡು</a>
   <a href="#rashtriya">ರಾಷ್ಟ್ರೀಯ ಸುದ್ದಿ</a>
   <a href="#vishwa">ವಿಶ್ವ</a>
   <a href="#kreede">ಕ್ರೀಡೆ</a>
-  <a href="#vishesha">ವಿಶೇಷ</a>
   <a href="#lekhana">ಲೇಖನ</a>
   <a href="#yuvadhvani">ಯುವಧ್ವನಿ</a>
   <a href="#vidyarthi">ವಿದ್ಯಾರ್ಥಿ ವಿಶೇಷ</a>
+  <a href="#genzduniya">ಜೆನ್-ಜೀ ದುನಿಯಾ</a>
 </nav>
 
 <main>
   <input class="search" id="search" type="search" placeholder="🔍 ಸುದ್ದಿ ಹುಡುಕಿ...">
 
-  <section class="lead" id="pramukha">
-    <span class="tag">ಪ್ರಮುಖ ಸುದ್ದಿ</span>
-    <h2>ಇಲ್ಲಿ ನಿಮ್ಮ ಪ್ರಮುಖ ಸುದ್ದಿಯ ಶೀರ್ಷಿಕೆ ಬರೆಯಿರಿ</h2>
-    <p>ಸುದ್ದಿಯ ಸಂಪೂರ್ಣ ವಿವರವನ್ನು ಇಲ್ಲಿ ಬರೆಯಿರಿ.</p>
-    <a class="read" href="#">ಹೆಚ್ಚು ಓದಿ →</a>
+  <section class="hero">
+    <div>
+      <div class="author">✍️ GEN-Z TIMES &nbsp;|&nbsp; ಇಂದಿನ ಮುಖ್ಯ ಸುದ್ದಿ</div>
+      <h1>ಇಲ್ಲಿ ನಿಮ್ಮ ದೊಡ್ಡ ಮುಖ್ಯ ಸುದ್ದಿಯ ಶೀರ್ಷಿಕೆ ಬರೆಯಿರಿ</h1>
+      <span class="cat">ಮುಖಪುಟ</span><span class="meta">5 ನಿಮಿಷ ಓದಿ</span>
+    </div>
   </section>
 
-  <h2 class="section-title">ಎಲ್ಲಾ ವಿಭಾಗಗಳು</h2>
-
   <section class="grid" id="news">
-    <article id="vijayapura"><div class="icon">🏛️</div><h3>ವಿಜಯಪುರ</h3><p>ವಿಜಯಪುರ ಜಿಲ್ಲೆಯ ಸುದ್ದಿ ಇಲ್ಲಿ ಬರೆಯಿರಿ.</p><a class="read" href="#">ಹೆಚ್ಚು ಓದಿ →</a></article>
-    <article id="taluka"><div class="icon">📍</div><h3>ತಾಲೂಕಾ ವರದಿ</h3><p>ತಾಲೂಕಿನ ವರದಿ ಇಲ್ಲಿ ಬರೆಯಿರಿ.</p><a class="read" href="#">ಹೆಚ್ಚು ಓದಿ →</a></article>
-    <article id="karunadu"><div class="icon">🌾</div><h3>ಕರುನಾಡು</h3><p>ಕರ್ನಾಟಕದ ಸುದ್ದಿ ಇಲ್ಲಿ ಬರೆಯಿರಿ.</p><a class="read" href="#">ಹೆಚ್ಚು ಓದಿ →</a></article>
-    <article id="rashtriya"><div class="icon">🇮🇳</div><h3>ರಾಷ್ಟ್ರೀಯ ಸುದ್ದಿ</h3><p>ದೇಶದ ಸುದ್ದಿ ಇಲ್ಲಿ ಬರೆಯಿರಿ.</p><a class="read" href="#">ಹೆಚ್ಚು ಓದಿ →</a></article>
-    <article id="vishwa"><div class="icon">🌍</div><h3>ವಿಶ್ವ</h3><p>ವಿಶ್ವದ ಸುದ್ದಿ ಇಲ್ಲಿ ಬರೆಯಿರಿ.</p><a class="read" href="#">ಹೆಚ್ಚು ಓದಿ →</a></article>
-    <article id="kreede"><div class="icon">🏏</div><h3>ಕ್ರೀಡೆ</h3><p>ಕ್ರೀಡಾ ಸುದ್ದಿ ಇಲ್ಲಿ ಬರೆಯಿರಿ.</p><a class="read" href="#">ಹೆಚ್ಚು ಓದಿ →</a></article>
-    <article id="vishesha"><div class="icon">⭐</div><h3>ವಿಶೇಷ</h3><p>ವಿಶೇಷ ವರದಿ ಇಲ್ಲಿ ಬರೆಯಿರಿ.</p><a class="read" href="#">ಹೆಚ್ಚು ಓದಿ →</a></article>
-    <article id="lekhana"><div class="icon">✍️</div><h3>ಲೇಖನ</h3><p>ನಿಮ್ಮ ಲೇಖನ ಇಲ್ಲಿ ಬರೆಯಿರಿ.</p><a class="read" href="#">ಹೆಚ್ಚು ಓದಿ →</a></article>
-    <article id="yuvadhvani"><div class="icon">🎤</div><h3>ಯುವಧ್ವನಿ</h3><p>ಯುವಕರ ಅಭಿಪ್ರಾಯ ಮತ್ತು ಸುದ್ದಿ ಇಲ್ಲಿ ಬರೆಯಿರಿ.</p><a class="read" href="#">ಹೆಚ್ಚು ಓದಿ →</a></article>
-    <article id="vidyarthi"><div class="icon">🎓</div><h3>ವಿದ್ಯಾರ್ಥಿ ವಿಶೇಷ</h3><p>ವಿದ್ಯಾರ್ಥಿಗಳಿಗಾಗಿ ವಿಶೇಷ ಮಾಹಿತಿ ಇಲ್ಲಿ ಬರೆಯಿರಿ.</p><a class="read" href="#">ಹೆಚ್ಚು ಓದಿ →</a></article>
+    <article id="vijayapura"><div class="photo yellow">🏛️</div><div class="content"><span class="cat">ವಿಜಯಪುರ</span><h3>ವಿಜಯಪುರದ ಮುಖ್ಯ ಸುದ್ದಿ ಇಲ್ಲಿ ಬರೆಯಿರಿ</h3><p>ಸುದ್ದಿಯ ವಿವರ ಇಲ್ಲಿ ಬರೆಯಿರಿ.</p><a class="read" href="#">ಹೆಚ್ಚು ಓದಿ →</a></div></article>
+
+    <article id="karunadu"><div class="photo green">🌾</div><div class="content"><span class="cat">ಕರುನಾಡು</span><h3>ಕರ್ನಾಟಕದ ಸುದ್ದಿ ಇಲ್ಲಿ ಬರೆಯಿರಿ</h3><p>ಸುದ್ದಿಯ ವಿವರ ಇಲ್ಲಿ ಬರೆಯಿರಿ.</p><a class="read" href="#">ಹೆಚ್ಚು ಓದಿ →</a></div></article>
+
+    <article id="rashtriya"><div class="photo red">🇮🇳</div><div class="content"><span class="cat">ರಾಷ್ಟ್ರೀಯ ಸುದ್ದಿ</span><h3>ದೇಶದ ಮುಖ್ಯ ಸುದ್ದಿ ಇಲ್ಲಿ ಬರೆಯಿರಿ</h3><p>ಸುದ್ದಿಯ ವಿವರ ಇಲ್ಲಿ ಬರೆಯಿರಿ.</p><a class="read" href="#">ಹೆಚ್ಚು ಓದಿ →</a></div></article>
+
+    <article id="vishwa"><div class="photo blue">🌍</div><div class="content"><span class="cat">ವಿಶ್ವ</span><h3>ವಿಶ್ವದ ಸುದ್ದಿ ಇಲ್ಲಿ ಬರೆಯಿರಿ</h3><p>ಸುದ್ದಿಯ ವಿವರ ಇಲ್ಲಿ ಬರೆಯಿರಿ.</p><a class="read" href="#">ಹೆಚ್ಚು ಓದಿ →</a></div></article>
+
+    <article id="kreede"><div class="photo">🏏</div><div class="content"><span class="cat">ಕ್ರೀಡೆ</span><h3>ಕ್ರೀಡಾ ಸುದ್ದಿ ಇಲ್ಲಿ ಬರೆಯಿರಿ</h3><p>ಸುದ್ದಿಯ ವಿವರ ಇಲ್ಲಿ ಬರೆಯಿರಿ.</p><a class="read" href="#">ಹೆಚ್ಚು ಓದಿ →</a></div></article>
+
+    <article id="lekhana"><div class="photo yellow">✍️</div><div class="content"><span class="cat">ಲೇಖನ</span><h3>ನಿಮ್ಮ ಲೇಖನದ ಶೀರ್ಷಿಕೆ ಇಲ್ಲಿ ಬರೆಯಿರಿ</h3><p>ಲೇಖನದ ಪರಿಚಯ ಇಲ್ಲಿ ಬರೆಯಿರಿ.</p><a class="read" href="#">ಹೆಚ್ಚು ಓದಿ →</a></div></article>
+  </section>
+
+  <section class="editors">
+    <div class="editors-head">
+      <h2>EDITOR’S PICK</h2>
+      <a href="#genzduniya">SEE MORE ↘</a>
+    </div>
+
+    <section class="grid">
+      <article id="yuvadhvani"><div class="photo purple">🎤</div><div class="content"><span class="cat">ಯುವಧ್ವನಿ</span><h3>ಯುವಕರ ಧ್ವನಿ ಇಲ್ಲಿ ಕೇಳಲಿ</h3><p>ಯುವಕರ ಅಭಿಪ್ರಾಯ ಮತ್ತು ಸುದ್ದಿ ಇಲ್ಲಿ ಬರೆಯಿರಿ.</p><a class="read" href="#">ಹೆಚ್ಚು ಓದಿ →</a></div></article>
+
+      <article id="vidyarthi"><div class="photo blue">🎓</div><div class="content"><span class="cat">ವಿದ್ಯಾರ್ಥಿ ವಿಶೇಷ</span><h3>ವಿದ್ಯಾರ್ಥಿಗಳಿಗಾಗಿ ವಿಶೇಷ ಮಾಹಿತಿ</h3><p>ಪರೀಕ್ಷೆ, ಶಿಕ್ಷಣ ಮತ್ತು ಅವಕಾಶಗಳ ಮಾಹಿತಿ ಇಲ್ಲಿ ಬರೆಯಿರಿ.</p><a class="read" href="#">ಹೆಚ್ಚು ಓದಿ →</a></div></article>
+
+      <article id="genzduniya"><div class="photo yellow">🔥</div><div class="content"><span class="cat">ಜೆನ್-ಜೀ ದುನಿಯಾ</span><h3>ಟ್ರೆಂಡಿಂಗ್ ವಿಷಯಗಳು ಇಲ್ಲಿ ಬರೆಯಿರಿ</h3><p>ಯುವಜನರ ಟ್ರೆಂಡ್ ಮತ್ತು ಮನರಂಜನೆ ಇಲ್ಲಿ ಬರೆಯಿರಿ.</p><a class="read" href="#">ಹೆಚ್ಚು ಓದಿ →</a></div></article>
+    </section>
   </section>
 </main>
 
@@ -106,7 +137,7 @@
 
   document.getElementById('search').addEventListener('input', function () {
     const q = this.value.toLowerCase();
-    document.querySelectorAll('#news article').forEach(card => {
+    document.querySelectorAll('article').forEach(card => {
       card.style.display = card.textContent.toLowerCase().includes(q) ? '' : 'none';
     });
   });
